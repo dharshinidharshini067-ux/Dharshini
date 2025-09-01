@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio • Your Name</title>
+  <meta name="description" content="Single-file CS/IT portfolio built with HTML, CSS, and JavaScript. Responsive, accessible, and easily customizable." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* ---------- CSS Variables & Reset ---------- */
+    :root{
+      --bg: #0b0c10;
+      --panel:#121318;
+      --text:#e8eaed;
+      --muted:#b7b9bd;
+      --brand:#6ee7ff;
+      --brand-2:#a78bfa;
+      --accent:#22c55e;
+      --card:#0f1117;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f8fafc; --panel:#ffffff; --text:#0b1220; --muted:#475569;
+        --brand:#0ea5e9; --brand-2:#6d28d9; --accent:#059669; --card:#ffffff;
+        --border: rgba(0,0,0,0.08); --shadow: 0 8px 24px rgba(2,6,23,.08);
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -20%, rgba(110,231,255,.15), transparent 60%),
+                  radial-gradient(1000px 600px at 110% 10%, rgba(167,139,250,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    img{max-width:100%; display:block}
+    .container{max-width:1100px; margin-inline:auto; padding: 24px;}
+
+    /* ---------- Header ---------- */
+    header{
+      position: sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{display:flex; align-items:center; gap:16px; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .logo{
+      width:36px; height:36px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#001018; font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    nav a{padding:10px 12px; border-radius:12px; text-decoration:none; color:var(--muted)}
+    nav a:hover, nav a:focus-visible{background:var(--panel); outline:none; color:var(--text)}
+
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{
+      --bgc: var(--panel); --txt: var(--text);
+      padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+      background: var(--bgc); color:var(--txt); cursor:pointer; font-weight:600;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{--bgc: linear-gradient(135deg, var(--brand), var(--brand-2)); --txt:#001018; border-color:transparent}
+    .btn.ghost{--bgc: transparent}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; align-items:center; padding: 40px 0}
+    .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 10px; border-radius:999px; background: color-mix(in srgb, var(--panel) 60%, transparent)}
+    h1{font-size: clamp(32px, 5vw, 48px); line-height:1.1; margin: 10px 0}
+    .lead{font-size: clamp(16px, 2.5vw, 18px); color:var(--muted)}
+    .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .avatar{
+      aspect-ratio:1/1; border-radius: 24px; background: linear-gradient(135deg, rgba(110,231,255,.25), rgba(167,139,250,.2));
+      border:1px dashed var(--border); display:grid; place-items:center; color:var(--muted); font-weight:700;
+    }
+
+    /* ---------- Sections ---------- */
+    section{padding: 16px 0 40px}
+    .section-title{font-size: 22px; margin: 0 0 12px}
+    .muted{color:var(--muted)}
+
+    /* ---------- About ---------- */
+    .about{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    .about .card{padding:16px}
+
+    /* ---------- Chips ---------- */
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{font-size:12px; padding:8px 10px; border:1px solid var(--border); border-radius:999px; background: color-mix(in srgb, var(--panel) 70%, transparent)}
+
+    /* ---------- Projects ---------- */
+    .filters {display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .filters input{flex:1; min-width:200px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--text)}
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:16px}
+    .project{padding:14px; display:flex; flex-direction:column; gap:10px}
+    .project h3{margin:0; font-size:18px}
+    .tags{display:flex; gap:6px; flex-wrap:wrap}
+    .tag{font-size:11px; padding:6px 8px; border-radius:999px; background: color-mix(in srgb, var(--brand) 20%, transparent); border:1px solid var(--border)}
+    .proj-links{display:flex; gap:8px; margin-top:auto}
+
+    /* ---------- Timeline ---------- */
+    .timeline{border-left:2px solid var(--border); padding-left:12px; display:flex; flex-direction:column; gap:14px}
+    .timeline .item{position:relative}
+    .timeline .item::before{content:""; position:absolute; left:-13px; top:6px; width:10px; height:10px; border-radius:999px; background:linear-gradient(135deg, var(--brand), var(--brand-2));}
+    .item h4{margin:0 0 4px; font-size:16px}
+    .item .meta{font-size:12px; color:var(--muted)}
+
+    /* ---------- Contact ---------- */
+    form{display:grid; gap:10px}
+    input, textarea{padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--text)}
+    textarea{min-height:120px}
+
+    /* ---------- Footer ---------- */
+    footer{padding:28px 0; color:var(--muted); border-top:1px solid var(--border)}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr;}
+      .about{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns: 1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Site logo and name">
+        <div class="logo" aria-hidden="true">YN</div>
+        <span>Your Name</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+        <a class="btn" href="resume.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="container hero">
+    <div>
+      <span class="badge">CS/IT Portfolio • HTML + CSS + JS</span>
+      <h1>Hi, I’m <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Your Name</span> — I build clean web apps and data-driven projects.</h1>
+      <p class="lead">Final-year CS student passionate about full‑stack development, cloud, and data engineering. I love turning ideas into fast, accessible products.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="chips" style="margin-top:12px">
+        <span class="chip">Open to Internships</span>
+        <span class="chip">Hackathon Enthusiast</span>
+        <span class="chip">Available for Freelance</span>
+      </div>
+    </div>
+    <div class="card avatar" aria-label="Profile placeholder image">Upload your photo here</div>
+  </div>
+
+  <main class="container">
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="about">
+        <div class="card">
+          <p>I'm a computer science student with interests in <strong>web development</strong>, <strong>machine learning</strong>, and <strong>cloud infrastructure</strong>. I enjoy building end‑to‑end projects — from designing APIs to deploying on the cloud.</p>
+          <p>Currently learning: <em>Advanced JavaScript, React, Docker</em>. Seeking roles where I can make an impact and keep learning.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Quick Facts</h3>
+          <ul>
+            <li>📍 Coimbatore, India</li>
+            <li>🎓 B.Sc/B.Tech in Computer Science (2023–2026)</li>
+            <li>🏆 2× Hackathon finalist</li>
+            <li>💬 Languages: English, Tamil</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="card" style="padding:16px">
+        <h3>Languages</h3>
+        <div class="chips">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+        </div>
+        <h3 style="margin-top:16px">Frameworks & Tools</h3>
+        <div class="chips">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">React (basics)</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">Docker</span>
+          <span class="chip">AWS</span>
+        </div>
+        <p class="muted" style="margin-top:10px">Tip: replace these with your real skills. Keep 6–12 items total for readability.</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="filters">
+        <button class="btn ghost filter-btn" data-filter="all">All</button>
+        <button class="btn ghost filter-btn" data-filter="web">Web</button>
+        <button class="btn ghost filter-btn" data-filter="ml">ML / Data</button>
+        <button class="btn ghost filter-btn" data-filter="cloud">Cloud</button>
+        <input id="search" type="search" placeholder="Search projects by title or tech…" aria-label="Search projects" />
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <!-- Project Card 1 -->
+        <article class="card project" data-tags="web react api" tabindex="0">
+          <h3>Campus Navigator</h3>
+          <p class="muted">Interactive campus map with building search, shortest path, and accessibility mode.</p>
+          <div class="tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Leaflet</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#" aria-label="View live demo for Campus Navigator">Live</a>
+            <a class="btn" href="#" aria-label="View source code for Campus Navigator">Code</a>
+          </div>
+        </article>
+        <!-- Project Card 2 -->
+        <article class="card project" data-tags="ml data flask" tabindex="0">
+          <h3>Loan Default Predictor</h3>
+          <p class="muted">Binary classifier with feature engineering and SHAP-based model explainability.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Flask</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+        <!-- Project Card 3 -->
+        <article class="card project" data-tags="web node express" tabindex="0">
+          <h3>Smart Grocery List</h3>
+          <p class="muted">CRUD app with barcode scan, offline-first caching, and multi-user collaboration.</p>
+          <div class="tags">
+            <span class="tag">Node</span><span class="tag">Express</span><span class="tag">IndexedDB</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+        <!-- Project Card 4 -->
+        <article class="card project" data-tags="cloud docker ci cd" tabindex="0">
+          <h3>Auto Deploy Pipeline</h3>
+          <p class="muted">CI/CD pipeline with Docker, GitHub Actions, and zero‑downtime deploys on AWS.</p>
+          <div class="tags">
+            <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">AWS</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+        <!-- Project Card 5 -->
+        <article class="card project" data-tags="web vanilla" tabindex="0">
+          <h3>JS Algorithms Visualizer</h3>
+          <p class="muted">Sorting and pathfinding visualizations with adjustable speed and size.</p>
+          <div class="tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+        <!-- Project Card 6 -->
+        <article class="card project" data-tags="ml web" tabindex="0">
+          <h3>Handwritten Digit App</h3>
+          <p class="muted">Canvas drawing with CNN inference via Web API, includes confusion matrix.</p>
+          <div class="tags">
+            <span class="tag">TensorFlow</span><span class="tag">Flask</span><span class="tag">JS</span>
+          </div>
+          <div class="proj-links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience / Achievements -->
+    <section id="experience">
+      <h2 class="section-title">Experience & Achievements</h2>
+      <div class="grid">
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0 0 8px">Experience</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Web Dev Intern • Startup ABC</h4>
+              <div class="meta">May 2025 – Aug 2025 • Remote</div>
+              <p>Built REST APIs, improved Lighthouse score from 72 → 95, reduced bundle by 38%.</p>
+            </div>
+            <div class="item">
+              <h4>Teaching Assistant • Algorithms</h4>
+              <div class="meta">Jan 2025 – Apr 2025 • KPRCAS</div>
+              <p>Mentored 40+ students; created visual demos for DSA topics.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0 0 8px">Achievements</h3>
+          <ul>
+            <li>🏆 Winner — City Hack 2025 (Smart Mobility)</li>
+            <li>🥈 2nd Place — CodeSprint 2024</li>
+            <li>🎖️ AWS Certified Cloud Practitioner</li>
+          </ul>
+          <h3>Publications</h3>
+          <ul>
+            <li>Paper: "Analyzing Edge Caching for IoT" — IEEE Student Conf. 2025</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="grid">
+        <div class="card" style="padding:16px">
+          <form id="contactForm" aria-label="Contact form">
+            <input id="name" name="name" placeholder="Your name" required />
+            <input id="email" name="email" type="email" placeholder="Your email" required />
+            <textarea id="message" name="message" placeholder="Your message" required></textarea>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+          <p class="muted" style="margin-top:10px">This form opens your email app (mailto). For a real backend, connect to a service like Formspree or build an API.</p>
+        </div>
+        <div class="card" style="padding:16px">
+          <h3 style="margin-top:0">Links</h3>
+          <ul>
+            <li>GitHub: <a href="#">github.com/yourname</a></li>
+            <li>LinkedIn: <a href="#">linkedin.com/in/yourname</a></li>
+            <li>Email: <a href="mailto:you@example.com">you@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Your Name • Built with plain HTML, CSS & JS
+    </div>
+  </footer>
+
+  <script>
+    // ------- Theme toggle with localStorage -------
+    const themeToggle = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme');
+    if(stored){
+      document.documentElement.dataset.theme = stored;
+      document.body.classList.toggle('light', stored === 'light');
+      themeToggle.textContent = stored === 'light' ? '🌙' : '☀️';
+    }
+    themeToggle?.addEventListener('click', ()=>{
+      const isLight = document.body.classList.toggle('light');
+      const theme = isLight ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('theme', theme);
+      themeToggle.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    // ------- Smooth nav focus outline on keyboard -------
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          const el = document.querySelector(id);
+          if(el){ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }
+        }
+      });
+    });
+
+    // ------- Project filtering & search -------
+    const grid = document.getElementById('projectGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const search = document.getElementById('search');
+
+    function applyFilters(){
+      const activeBtn = document.querySelector('.filter-btn.active');
+      const key = activeBtn ? activeBtn.dataset.filter : 'all';
+      const q = (search.value || '').toLowerCase().trim();
+      grid.querySelectorAll('.project').forEach(card=>{
+        const tags = (card.dataset.tags || '').toLowerCase();
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const byFilter = key==='all' || tags.includes(key);
+        const bySearch = !q || title.includes(q) || tags.includes(q);
+        card.style.display = (byFilter && bySearch) ? 'flex' : 'none';
+      });
+    }
+
+    filterBtns.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        filterBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+      })
+    });
+    search.addEventListener('input', applyFilters);
+
+    // ------- Contact form: open mail client -------
+    document.getElementById('contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please fill all fields.'); return; }
+      const subject = encodeURIComponent('Portfolio Contact from ' + name);
+      const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>');
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // ------- Footer year -------
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
